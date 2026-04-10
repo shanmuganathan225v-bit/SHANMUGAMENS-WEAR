@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="copyright" content="© 2026 Shanmuga Mens Wear. All rights reserved.">
+<title>Customer Support — Shanmuga Mens Wear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#111110;--white:#fff;--off:#f5f4f1;--stone:#e8e6e1;
+  --warm:#c8c4bc;--mid:#8a8680;--red:#d93025;--green:#16a34a;
+  --serif:'Bebas Neue',sans-serif;--sans:'Manrope',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--nav-h:64px;
+}
+html,body{min-height:100%;font-family:var(--sans);background:var(--off);color:var(--black)}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--sans);border:none;background:none}
+img{display:block;width:100%;object-fit:cover}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--black);display:flex;align-items:center;padding:0 2rem;height:var(--nav-h);border-bottom:1px solid #1e1e1c}
+.nav-left{display:flex;align-items:center;gap:1.5rem;flex:1}
+.hamburger{display:none;color:var(--white);padding:.25rem;flex-shrink:0}
+.nav-links{display:flex;list-style:none;align-items:center}
+.nav-links>li>a{display:block;padding:.5rem .9rem;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .2s;white-space:nowrap}
+.nav-links>li>a:hover,.nav-links>li>a.active-link{color:var(--white)}
+.nav-drop{position:absolute;top:calc(100% + 8px);left:0;background:var(--white);min-width:160px;box-shadow:0 8px 32px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:10}
+.nav-links>li{position:relative}
+.nav-links>li:hover .nav-drop{opacity:1;pointer-events:all;transform:none}
+.nav-drop a{display:block;padding:.7rem 1.1rem;font-size:12px;font-weight:500;color:var(--mid);letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--stone);transition:color .2s,background .2s,padding-left .2s}
+.nav-drop a:last-child{border-bottom:none}
+.nav-drop a:hover{color:var(--black);background:var(--off);padding-left:1.4rem}
+.nav-brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;line-height:1;text-decoration:none}
+.nav-brand-name{font-family:var(--serif);font-size:1.7rem;letter-spacing:.22em;color:var(--white);display:block;line-height:1}
+.nav-brand-sub{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.38em;font-weight:400;color:var(--warm);margin-top:3px;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:.5rem;flex:1;justify-content:flex-end}
+.nav-icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--white);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.nav-icon-btn:hover{background:rgba(255,255,255,.14);transform:scale(1.1)}
+.nav-login-btn{display:flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.2);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--white);transition:background .2s,transform .15s;white-space:nowrap}
+.nav-login-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.cart-wrap{position:relative}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:var(--white);font-size:8px;font-weight:700;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+
+/* MOB OVERLAY */
+.mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.mob-overlay.open{opacity:1;pointer-events:all}
+.mob-drawer{position:fixed;left:0;top:0;bottom:0;width:min(320px,90vw);background:#fff;z-index:400;transform:translateX(-100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.mob-drawer.open{transform:none}
+.mob-drawer-top{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--stone);background:#fff}
+.mob-close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#111110;transition:transform .2s}
+.mob-close:hover{transform:rotate(90deg)}
+.mob-drawer-logo{font-family:var(--serif);font-size:1.2rem;letter-spacing:.2em;color:#111110}
+.mob-nav{flex:1;overflow-y:auto;padding:1rem 1.25rem;background:#fff}
+.mob-nav-item{display:flex;align-items:center;justify-content:space-between;padding:.95rem 0;border-bottom:1px solid #e8e6e1;font-size:1rem;font-weight:500;color:#111110;background:#fff;width:100%;text-align:left;font-family:var(--sans);border-top:none;border-left:none;border-right:none;outline:none;cursor:pointer;transition:opacity .2s}
+.mob-nav-item:first-child{border-top:1px solid #e8e6e1}
+.mob-nav-item:hover{opacity:.55}
+.mob-nav-sub{display:none;padding:.2rem 0 .4rem 1rem;background:#fff}
+.mob-nav-sub.open{display:flex;flex-direction:column}
+.mob-nav-sub a{display:block;padding:.6rem 0;font-size:13px;font-weight:400;color:#8a8680;border-bottom:1px solid rgba(0,0,0,.05);transition:color .2s}
+.mob-nav-sub a:hover{color:#111110}
+.mob-drawer-foot{padding:1.1rem 1.25rem 1.4rem;border-top:1px solid var(--stone);background:#fff}
+.mob-login-row{display:flex;align-items:center;gap:.6rem;font-size:14px;font-weight:500;color:#111110;text-decoration:none;transition:opacity .2s}
+.mob-login-row:hover{opacity:.55}
+.mob-login-icon{width:28px;height:28px;border:1.5px solid var(--stone);border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* CART DRAWER */
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,100vw);background:var(--white);z-index:401;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.16)}
+.cart-drawer.open{transform:none}
+.cart-promo-strip{background:var(--black);color:var(--white);padding:9px 18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cart-head{padding:18px 20px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--stone);flex-shrink:0}
+.cart-head h3{font-family:var(--serif);font-size:1.5rem;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.cart-head-badge{background:var(--red);color:var(--white);font-size:9px;font-weight:700;border-radius:20px;padding:2px 8px;font-family:var(--sans);letter-spacing:0}
+.close-btn{color:var(--mid);border:1px solid var(--stone);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:border-color .2s,color .2s,transform .2s;cursor:pointer}
+.close-btn:hover{border-color:var(--black);color:var(--black);transform:rotate(90deg)}
+.close-btn svg{width:13px;height:13px;display:block}
+.cart-items{flex:1;overflow-y:auto;padding:14px 20px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--stone)}
+.cart-item-img{width:70px;height:88px;object-fit:cover;background:var(--off);flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.cart-item-meta{font-size:10px;color:var(--mid);margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em}
+.cart-item-price{font-size:13px;color:var(--red);font-weight:700}
+.cart-qty-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.cart-qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--stone);color:var(--black);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;cursor:pointer}
+.cart-qty-btn:hover{border-color:var(--black);background:var(--black);color:var(--white)}
+.cart-qty-num{font-size:12px;font-weight:600;min-width:18px;text-align:center}
+.cart-item-remove{font-size:10px;color:var(--mid);text-decoration:underline;font-family:var(--sans);margin-left:auto;transition:color .2s;cursor:pointer}
+.cart-item-remove:hover{color:var(--red)}
+.cart-footer{padding:14px 20px 22px;border-top:1px solid var(--stone);flex-shrink:0}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.cart-total-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.cart-total-amount{font-family:var(--serif);font-size:1.6rem;letter-spacing:.04em}
+.cart-total-note{font-size:10px;color:var(--mid);margin-bottom:14px}
+.btn-wa-cart{display:flex;align-items:center;justify-content:center;gap:9px;background:#25d366;color:#fff;padding:15px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;width:100%;border:none;font-family:var(--sans);transition:background .2s;cursor:pointer}
+.btn-wa-cart:hover{background:#1ebe5d}
+.cart-empty{font-size:13px;color:var(--mid);text-align:center;padding:2.5rem 0;line-height:1.8}
+.cart-secure{margin-top:12px;text-align:center;font-size:10px;color:var(--mid);display:flex;align-items:center;justify-content:center;gap:4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);color:#fff;padding:.75rem 1.75rem;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s,transform .3s;z-index:600;pointer-events:none;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* PAGE LAYOUT */
+.support-hero{background:var(--black);padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.support-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(217,48,37,.15) 0%,transparent 65%)}
+.support-hero-label{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--warm);margin-bottom:.75rem;position:relative}
+.support-hero-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,5rem);color:#fff;letter-spacing:.06em;line-height:1;margin-bottom:.75rem;position:relative}
+.support-hero-sub{font-size:13px;color:var(--warm);max-width:440px;margin:0 auto;line-height:1.8;position:relative}
+
+.support-tabs{display:flex;justify-content:center;gap:0;border-bottom:2px solid var(--stone);background:var(--white);overflow-x:auto;scrollbar-width:none}
+.support-tabs::-webkit-scrollbar{display:none}
+.stab{padding:.9rem 1.75rem;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;white-space:nowrap;cursor:pointer}
+.stab:hover{color:var(--black)}
+.stab.active{color:var(--black);border-color:var(--black)}
+
+.support-content{max-width:900px;margin:0 auto;padding:3rem 2rem 5rem}
+
+/* SECTION COMMON */
+.s-section{display:none}
+.s-section.active{display:block}
+.s-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:.04em;margin-bottom:.5rem}
+.s-subtitle{font-size:13px;color:var(--mid);margin-bottom:2rem;line-height:1.7}
+
+/* SIZE GUIDE */
+.size-cat-tabs{display:flex;gap:.5rem;margin-bottom:1.75rem;flex-wrap:wrap}
+.sct{padding:.5rem 1.25rem;border:1.5px solid var(--stone);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);transition:all .2s;cursor:pointer;background:var(--white)}
+.sct.active{background:var(--black);color:#fff;border-color:var(--black)}
+.sct:hover:not(.active){border-color:var(--black);color:var(--black)}
+
+.size-table-wrap{overflow-x:auto;margin-bottom:2rem;border:1px solid var(--stone);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+thead{background:var(--black);color:#fff}
+th{padding:12px 16px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+td{padding:12px 16px;border-bottom:1px solid var(--stone);transition:background .15s}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--off)}
+td:first-child{font-weight:700}
+
+.size-tip{display:flex;gap:.75rem;background:var(--off);border-left:3px solid var(--black);padding:1rem 1.25rem;font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:1.5rem;align-items:flex-start}
+.size-tip strong{color:var(--black)}
+.size-tip-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+.measure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.measure-card{background:var(--white);border:1px solid var(--stone);padding:1.25rem;position:relative}
+.measure-icon{font-size:24px;margin-bottom:.5rem}
+.measure-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.measure-desc{font-size:12px;color:var(--mid);line-height:1.6}
+
+/* RETURNS */
+.policy-card{background:var(--white);border:1px solid var(--stone);padding:2rem;margin-bottom:1.25rem}
+.policy-card-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.policy-icon{font-size:28px;flex-shrink:0}
+.policy-title{font-family:var(--serif);font-size:1.5rem;letter-spacing:.04em;margin-bottom:.25rem}
+.policy-subtitle{font-size:12px;color:var(--mid);letter-spacing:.05em;text-transform:uppercase}
+.policy-body{font-size:13px;color:var(--mid);line-height:1.9}
+.policy-body strong{color:var(--black)}
+.policy-steps{list-style:none;margin-top:1rem}
+.policy-steps li{display:flex;gap:.75rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--stone);font-size:13px;color:var(--mid)}
+.policy-steps li:last-child{border-bottom:none}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--black);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+.no-return-box{background:#fff3cd;border:1px solid #ffc107;border-left:4px solid var(--red);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.no-return-title{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+.no-return-list{list-style:none;margin-top:.5rem}
+.no-return-list li{font-size:13px;color:#664d03;padding:.3rem 0;display:flex;align-items:center;gap:.5rem}
+.no-return-list li::before{content:'✕';color:var(--red);font-weight:700;font-size:11px}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--stone)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;font-size:14px;font-weight:600;cursor:pointer;user-select:none;transition:color .2s;gap:1rem}
+.faq-q:hover{color:var(--red)}
+.faq-icon{font-size:20px;color:var(--mid);transition:transform .3s;flex-shrink:0;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a-inner{font-size:13px;color:var(--mid);line-height:1.9;padding-bottom:1.25rem}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem}
+.contact-card{background:var(--white);border:1px solid var(--stone);padding:1.75rem;text-align:center;transition:transform .25s,box-shadow .25s}
+.contact-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.contact-icon{font-size:32px;margin-bottom:.75rem}
+.contact-title{font-family:var(--serif);font-size:1.4rem;letter-spacing:.05em;margin-bottom:.4rem}
+.contact-desc{font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:1rem}
+.btn-contact{display:inline-block;padding:.65rem 1.5rem;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:all .2s;cursor:pointer}
+.btn-wa{background:#25d366;color:#fff;border:none}
+.btn-wa:hover{background:#1ebe5d;transform:translateY(-1px)}
+.btn-outline-dark{background:none;border:1.5px solid var(--black);color:var(--black);font-family:var(--sans)}
+.btn-outline-dark:hover{background:var(--black);color:#fff}
+
+/* WHATSAPP FAB */
+.whatsapp-fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:150;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.35);transition:transform .25s;text-decoration:none}
+.whatsapp-fab:hover{transform:scale(1.12)}
+.whatsapp-fab::before{content:'';position:absolute;inset:0;border-radius:50%;background:#25d366;animation:waPulse 2.5s ease infinite;z-index:-1}
+@keyframes waPulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}
+
+/* FOOTER */
+footer{background:var(--black);color:#fff;padding:3rem 2rem 2rem}
+.footer-bottom{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;font-size:11px;color:var(--mid);flex-wrap:wrap;gap:8px;border-top:1px solid #222;padding-top:1.5rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 1rem;height:56px}
+  .hamburger{display:flex !important;align-items:center;justify-content:center}
+  .nav-links,.nav-login-btn{display:none}
+  .nav-brand-name{font-size:1.35rem;letter-spacing:.15em}
+  .contact-grid{grid-template-columns:1fr}
+  .support-content{padding:2rem 1rem 4rem}
+}
+@media(max-width:480px){
+  .support-hero{padding:2.5rem 1rem 2rem}
+  .stab{padding:.75rem 1rem;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><rect width="22" height="2" rx="1" fill="white"/><rect y="7" width="16" height="2" rx="1" fill="white"/><rect y="14" width="22" height="2" rx="1" fill="white"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#shop">Shop ›</a>
+        <div class="nav-drop">
+          <a href="index.html#shop">Shirts</a>
+          <a href="index.html#shop">T-Shirts</a>
+          <a href="index.html#shop">Pants</a>
+        </div>
+      </li>
+      <li><a href="support.html" class="active-link">Customer Support</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+  <a href="index.html" class="nav-brand">
+    <span class="nav-brand-name">Shanmuga</span>
+    <span class="nav-brand-sub">Mens Wear</span>
+  </a>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="location.href='login.html'" aria-label="Login">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="nav-login-btn" onclick="location.href='login.html'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Login
+    </button>
+    <div class="cart-wrap">
+      <button class="nav-icon-btn" onclick="toggleCart()" aria-label="Cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </button>
+      <span class="cart-badge" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-overlay" id="mobOverlay" onclick="closeAll()"></div>
+<div class="mob-drawer" id="mobDrawer">
+  <div class="mob-drawer-top">
+    <button class="mob-close" onclick="closeAll()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="mob-drawer-logo">Shanmuga</div>
+    <div style="width:36px"></div>
+  </div>
+  <nav class="mob-nav">
+    <button class="mob-nav-item" onclick="location.href='index.html'">Home →</button>
+    <button class="mob-nav-item" id="mob-shop-btn" onclick="toggleMobSub('sub-shop','mob-shop-btn')">Shop →</button>
+    <div class="mob-nav-sub" id="sub-shop">
+      <a href="index.html#shop">Shirts</a>
+      <a href="index.html#shop">T-Shirts</a>
+      <a href="index.html#shop">Pants</a>
+    </div>
+    <button class="mob-nav-item" onclick="location.href='support.html'">Customer Support →</button>
+    <button class="mob-nav-item" onclick="location.href='index.html#contact'">Contact →</button>
+  </nav>
+  <div class="mob-drawer-foot">
+    <a href="login.html" class="mob-login-row">
+      <span class="mob-login-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      Log in
+    </a>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-promo-strip">Free delivery on orders above Rs.1999</div>
+  <div class="cart-head">
+    <h3>Your Bag <span class="cart-head-badge" id="cartHeadCount">0</span></h3>
+    <button class="close-btn" onclick="toggleCart()">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty.<br>Start shopping!</p></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span class="cart-total-label">Estimated Total</span><span class="cart-total-amount" id="cartTotal">Rs.0</span></div>
+    <div class="cart-total-note">Taxes included · Shipping at checkout</div>
+    <button class="btn-wa-cart" onclick="orderCartOnWhatsApp()">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order on WhatsApp
+    </button>
+    <div class="cart-secure">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:11px;height:11px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      Secure &amp; encrypted checkout
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="support-hero">
+  <p class="support-hero-label">Help Centre</p>
+  <h1 class="support-hero-h">Customer Support</h1>
+  <p class="support-hero-sub">Size guides, returns policy, and everything you need to shop with confidence.</p>
+</div>
+
+<!-- TABS -->
+<div class="support-tabs" id="supportTabs">
+  <button class="stab active" onclick="showTab('size',this)">📏 Size Guide</button>
+  <button class="stab" onclick="showTab('returns',this)">↩️ Returns &amp; Exchanges</button>
+  <button class="stab" onclick="showTab('faq',this)">❓ FAQ</button>
+  <button class="stab" onclick="showTab('contact',this)">💬 Contact Us</button>
+</div>
+
+<!-- CONTENT -->
+<div class="support-content">
+
+  <!-- ══ SIZE GUIDE ══ -->
+  <div class="s-section active" id="sec-size">
+    <h2 class="s-title">Size Guide</h2>
+    <p class="s-subtitle">Find your perfect fit. Measurements are in inches unless specified.</p>
+
+    <div class="size-cat-tabs">
+      <button class="sct active" onclick="showSizeCat('shirts',this)">Shirts</button>
+      <button class="sct" onclick="showSizeCat('tshirts',this)">T-Shirts</button>
+      <button class="sct" onclick="showSizeCat('pants',this)">Pants / Trousers</button>
+    </div>
+
+    <!-- Shirts -->
+    <div id="sizecat-shirts">
+      <div class="size-tip"><span class="size-tip-icon">📐</span><span><strong>How to measure chest:</strong> Wrap a measuring tape around the fullest part of your chest, keeping it level and parallel to the ground. Keep one finger between the tape and your body for comfort.</span></div>
+      <div class="size-table-wrap">
+        <table>
+          <thead><tr><th>Size</th><th>Chest (in)</th><th>Shoulder (in)</th><th>Shirt Length (in)</th><th>Sleeve (in)</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>38 – 39</td><td>16.5</td><td>28</td><td>24.5</td></tr>
+            <tr><td>M</td><td>40 – 41</td><td>17.5</td><td>29</td><td>25</td></tr>
+            <tr><td>L</td><td>42 – 43</td><td>18.5</td><td>30</td><td>25.5</td></tr>
+            <tr><td>XL</td><td>44 – 45</td><td>19.5</td><td>31</td><td>26</td></tr>
+            <tr><td>XXL</td><td>46 – 48</td><td>20.5</td><td>32</td><td>26.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="size-tip"><span class="size-tip-icon">💡</span><span><strong>Between sizes?</strong> We recommend sizing up for a more comfortable, relaxed fit. Slim fit styles run slightly narrow — size up if you have broader shoulders.</span></div>
+    </div>
+
+    <!-- T-Shirts -->
+    <div id="sizecat-tshirts" style="display:none">
+      <div class="size-tip"><span class="size-tip-icon">📐</span><span><strong>How to measure chest:</strong> Wrap a measuring tape around the fullest part of your chest, keeping it level and parallel to the ground.</span></div>
+      <div class="size-table-wrap">
+        <table>
+          <thead><tr><th>Size</th><th>Chest (in)</th><th>Shoulder (in)</th><th>T-Shirt Length (in)</th><th>Half Sleeve (in)</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>38 – 39</td><td>16</td><td>27</td><td>8</td></tr>
+            <tr><td>M</td><td>40 – 41</td><td>17</td><td>28</td><td>8.5</td></tr>
+            <tr><td>L</td><td>42 – 43</td><td>18</td><td>29</td><td>9</td></tr>
+            <tr><td>XL</td><td>44 – 45</td><td>19</td><td>30</td><td>9.5</td></tr>
+            <tr><td>XXL</td><td>46 – 48</td><td>20</td><td>31</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="size-tip"><span class="size-tip-icon">💡</span><span><strong>Oversized tees:</strong> For our oversized styles, size down if you prefer a less exaggerated drop-shoulder look, or stay true to size for the full streetwear effect.</span></div>
+    </div>
+
+    <!-- Pants -->
+    <div id="sizecat-pants" style="display:none">
+      <div class="size-tip"><span class="size-tip-icon">📐</span><span><strong>How to measure waist:</strong> Measure around your natural waist — typically 1 inch above your belly button. The number in inches is your waist size (e.g., 32 inches = Size 32).</span></div>
+      <div class="size-table-wrap">
+        <table>
+          <thead><tr><th>Size</th><th>Waist (in)</th><th>Hip (in)</th><th>Inseam (in)</th><th>Thigh (in)</th></tr></thead>
+          <tbody>
+            <tr><td>28</td><td>28</td><td>36</td><td>30</td><td>21</td></tr>
+            <tr><td>30</td><td>30</td><td>38</td><td>30.5</td><td>22</td></tr>
+            <tr><td>32</td><td>32</td><td>40</td><td>31</td><td>23</td></tr>
+            <tr><td>34</td><td>34</td><td>42</td><td>31.5</td><td>24</td></tr>
+            <tr><td>36</td><td>36</td><td>44</td><td>32</td><td>25</td></tr>
+            <tr><td>38</td><td>38</td><td>46</td><td>32</td><td>26</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="size-tip"><span class="size-tip-icon">💡</span><span><strong>Tip:</strong> If your waist measurement falls between two sizes, choose the larger size for comfort. For formal trousers, measure over a thin belt to get the most accurate waist size.</span></div>
+    </div>
+
+    <!-- How to measure -->
+    <h3 style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;margin-top:.5rem">How to Measure Yourself</h3>
+    <div class="measure-grid">
+      <div class="measure-card"><div class="measure-icon">📏</div><div class="measure-title">Chest / Bust</div><div class="measure-desc">Measure around the fullest part of your chest, arms relaxed at your sides.</div></div>
+      <div class="measure-card"><div class="measure-icon">〰️</div><div class="measure-title">Waist</div><div class="measure-desc">Measure around your natural waistline, about 1 inch above your belly button.</div></div>
+      <div class="measure-card"><div class="measure-icon">📐</div><div class="measure-title">Shoulder Width</div><div class="measure-desc">Measure from the tip of one shoulder to the tip of the other, across the back.</div></div>
+      <div class="measure-card"><div class="measure-icon">📍</div><div class="measure-title">Inseam</div><div class="measure-desc">Measure from the crotch to the bottom of your ankle on the inside of your leg.</div></div>
+    </div>
+
+    <div style="background:var(--black);color:#fff;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div><div style="font-family:var(--serif);font-size:1.4rem;letter-spacing:.06em">Still not sure about your size?</div><div style="font-size:12px;color:var(--warm);margin-top:.3rem">Chat with us on WhatsApp — we'll help you find the perfect fit.</div></div>
+      <a href="https://wa.me/919442689858?text=Hi! I need help with sizing for Shanmuga Mens Wear." target="_blank" style="background:#25d366;color:#fff;padding:.75rem 1.5rem;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:inline-block;white-space:nowrap">Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ══ RETURNS ══ -->
+  <div class="s-section" id="sec-returns">
+    <h2 class="s-title">Returns &amp; Exchanges</h2>
+    <p class="s-subtitle">We want you to love what you buy. Our 3-day return policy makes it easy to shop with confidence.</p>
+
+    <div class="policy-card">
+      <div class="policy-card-head">
+        <span class="policy-icon">✅</span>
+        <div>
+          <div class="policy-title">3-Day Return Policy</div>
+          <div class="policy-subtitle">From the date of delivery</div>
+        </div>
+      </div>
+      <div class="policy-body">
+        You can return or exchange most items within <strong>3 days of delivery</strong>. The item must be <strong>unworn, unwashed, and in original condition with all tags attached</strong>.
+        <ol class="policy-steps">
+          <li><span class="step-num">1</span>Contact us on WhatsApp (+91 94426 89858) within 3 days of receiving your order.</li>
+          <li><span class="step-num">2</span>Share your order details and the reason for return / exchange.</li>
+          <li><span class="step-num">3</span>Our team will confirm eligibility and provide a return address.</li>
+          <li><span class="step-num">4</span>Pack the item securely with tags intact and ship it back.</li>
+          <li><span class="step-num">5</span>Once received and inspected, your exchange or refund will be processed within 5 business days.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- NOT ELIGIBLE -->
+    <div class="no-return-box">
+      <div class="no-return-title">⚠️ Items NOT Eligible for Return or Exchange</div>
+      <p style="font-size:13px;color:#664d03;margin-bottom:.5rem">The following items <strong>cannot be returned or exchanged</strong> under any circumstances:</p>
+      <ul class="no-return-list">
+        <li><strong>All white coloured products</strong> — due to hygiene and soiling concerns, white garments are non-returnable.</li>
+        <li>Items worn, washed, or damaged after delivery.</li>
+        <li>Products with tags removed or packaging discarded.</li>
+        <li>Items returned after the 3-day window has passed.</li>
+        <li>Sale items marked as "Final Sale" at the time of purchase.</li>
+        <li>Custom or altered items.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-card-head">
+        <span class="policy-icon">🔄</span>
+        <div>
+          <div class="policy-title">Exchange Policy</div>
+          <div class="policy-subtitle">Size or colour swap</div>
+        </div>
+      </div>
+      <div class="policy-body">
+        We offer <strong>size and colour exchanges</strong> subject to availability. If the replacement item is of higher value, you'll need to pay the difference. If it's lower, we'll issue store credit.<br><br>
+        <strong>Exchange shipping:</strong> Customer bears the return shipping cost. We cover the cost of sending the exchanged item back to you on orders above Rs.499.
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-card-head">
+        <span class="policy-icon">💰</span>
+        <div>
+          <div class="policy-title">Refund Policy</div>
+          <div class="policy-subtitle">How you get your money back</div>
+        </div>
+      </div>
+      <div class="policy-body">
+        Refunds are processed within <strong>5–7 business days</strong> after the returned item is received and inspected. Refunds are issued to the original payment method or as store credit, as preferred.<br><br>
+        <strong>Note:</strong> Shipping charges are non-refundable unless the return is due to our error (wrong item sent, manufacturing defect, etc.).
+      </div>
+    </div>
+
+    <div style="background:var(--black);color:#fff;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:1rem">
+      <div><div style="font-family:var(--serif);font-size:1.4rem;letter-spacing:.06em">Need to return something?</div><div style="font-size:12px;color:var(--warm);margin-top:.3rem">WhatsApp us and we'll sort it out quickly.</div></div>
+      <a href="https://wa.me/919442689858?text=Hi! I'd like to initiate a return / exchange." target="_blank" style="background:#25d366;color:#fff;padding:.75rem 1.5rem;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:inline-block;white-space:nowrap">Start a Return</a>
+    </div>
+  </div>
+
+  <!-- ══ FAQ ══ -->
+  <div class="s-section" id="sec-faq">
+    <h2 class="s-title">Frequently Asked Questions</h2>
+    <p class="s-subtitle">Quick answers to common questions.</p>
+
+    <div style="border-top:1px solid var(--stone)">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I place an order? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Browse our shop, select your product and size, then click "Order on WhatsApp". This will open a pre-filled WhatsApp message to our team who will confirm your order, address, and payment details.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We accept UPI (Google Pay, PhonePe, Paytm), bank transfers, and Cash on Delivery (COD) in select pincodes. Payment details are shared via WhatsApp after your order is confirmed.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does delivery take? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Orders are dispatched within 24–48 hours of payment confirmation. Delivery typically takes 3–5 business days depending on your location. Express delivery may be available on request.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is there free delivery? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! Free delivery on all orders above Rs.1999. For orders below this amount, a shipping charge of Rs.99–Rs.149 may apply depending on location.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I return white coloured products? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">No — white coloured products are strictly non-returnable and non-exchangeable. This is due to hygiene and soiling concerns. Please refer to the size guide before purchasing white garments and contact us on WhatsApp if you need help choosing the right size.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What if I receive a wrong or defective item? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">We sincerely apologise! Contact us immediately on WhatsApp with a photo of the item and your order details. We will arrange a replacement or full refund at no extra cost to you, including return shipping.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you have a physical store? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! Visit us at Shanmuga Mens Wear, Main Road, Tamil Nadu — 600 001. Open Monday to Saturday, 9am to 9pm. You are welcome to browse the full collection in person.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I track my order? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Once your order is dispatched, we will share the tracking number and courier details via WhatsApp. You can track your parcel directly on the courier's website.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div class="s-section" id="sec-contact">
+    <h2 class="s-title">Contact Us</h2>
+    <p class="s-subtitle">We're here to help — reach out through any of the channels below.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div class="contact-title">WhatsApp</div>
+        <div class="contact-desc">Fastest response! Chat with us directly for orders, sizing, or any queries. Available Mon–Sat, 9am–9pm.</div>
+        <a href="https://wa.me/919442689858?text=Hi! I need help with my order from Shanmuga Mens Wear." target="_blank" class="btn-contact btn-wa">Chat on WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🏪</div>
+        <div class="contact-title">Visit Our Store</div>
+        <div class="contact-desc">Shanmuga Mens Wear, Main Road, Tamil Nadu — 600 001<br>Mon–Sat: 9am – 9pm</div>
+        <a href="https://wa.me/919442689858" class="btn-contact btn-outline-dark">+91 94426 89858</a>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border:1px solid var(--stone);padding:1.5rem;text-align:center">
+      <div style="font-size:20px;margin-bottom:.5rem">⏰</div>
+      <div style="font-family:var(--serif);font-size:1.3rem;letter-spacing:.04em;margin-bottom:.4rem">Response Times</div>
+      <div style="font-size:13px;color:var(--mid);line-height:1.8">WhatsApp: typically within <strong style="color:var(--black)">30 minutes</strong> during store hours<br>Outside hours: next business day morning</div>
+    </div>
+  </div>
+
+</div>
+
+<footer id="contact">
+  <div class="footer-bottom">
+    <span>© 2026 Shanmuga Mens Wear. All rights reserved.</span>
+    <span><a href="support.html" style="color:var(--mid);transition:color .2s">Privacy Policy · Terms</a></span>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" href="https://wa.me/919442689858" target="_blank" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* CART (shared) */
+var cart = JSON.parse(localStorage.getItem('smw_cart') || '[]');
+function fmt(n){return 'Rs.'+Number(n).toLocaleString('en-IN');}
+function updateCartUI(){
+  var count = cart.reduce(function(s,x){return s+x.qty;},0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartHeadCount').textContent = count;
+  document.getElementById('cartTotal').textContent = fmt(cart.reduce(function(s,x){return s+x.price*x.qty;},0));
+  var el = document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML='<p class="cart-empty">Your cart is empty.<br>Start shopping!</p>';return;}
+  el.innerHTML = cart.map(function(x){return '<div class="cart-item"><img class="cart-item-img" src="'+(x.photo||'')+'" alt="'+x.name+'" onerror="this.style.background=\'#e8e6e1\'"><div class="cart-item-info"><div class="cart-item-name">'+x.name+'</div><div class="cart-item-meta">'+(x.size?'Size: '+x.size:'')+'</div><div class="cart-item-price">'+fmt(x.price)+' × '+x.qty+'</div><div class="cart-qty-row"><button class="cart-qty-btn" onclick="changeQty(\''+x.uid+'\',-1)">−</button><span class="cart-qty-num">'+x.qty+'</span><button class="cart-qty-btn" onclick="changeQty(\''+x.uid+'\',1)">+</button><button class="cart-item-remove" onclick="removeItem(\''+x.uid+'\')">Remove</button></div></div></div>';}).join('');
+}
+function changeQty(uid,d){var it=cart.find(function(x){return x.uid===uid;});if(!it)return;it.qty=Math.max(1,it.qty+d);localStorage.setItem('smw_cart',JSON.stringify(cart));updateCartUI();}
+function removeItem(uid){cart=cart.filter(function(x){return x.uid!==uid;});localStorage.setItem('smw_cart',JSON.stringify(cart));updateCartUI();}
+function orderCartOnWhatsApp(){
+  if(!cart.length)return;
+  var lines=cart.map(function(x){return '• '+x.name+(x.size?' ('+x.size+')':'')+' ×'+x.qty+' — '+fmt(x.price*x.qty);});
+  var total=cart.reduce(function(s,x){return s+x.price*x.qty;},0);
+  var msg=['🛍️ *Cart Order — Shanmuga Mens Wear*','',...lines,'','💵 *Total: '+fmt(total)+'*','','Please confirm my order.'].join('\n');
+  window.open('https://wa.me/919442689858?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* NAV */
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open');}
+function openDrawer(){document.getElementById('mobDrawer').classList.add('open');document.getElementById('mobOverlay').classList.add('open');}
+function closeAll(){['mobDrawer','cartDrawer'].forEach(function(id){document.getElementById(id).classList.remove('open');});document.getElementById('mobOverlay').classList.remove('open');}
+function toggleMobSub(subId,btnId){document.getElementById(subId).classList.toggle('open');}
+
+/* TABS */
+function showTab(name, btn) {
+  document.querySelectorAll('.s-section').forEach(function(el){el.classList.remove('active');});
+  document.querySelectorAll('.stab').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+  // If URL hash
+  window.location.hash = name;
+}
+
+/* SIZE CATEGORY */
+function showSizeCat(cat, btn) {
+  ['shirts','tshirts','pants'].forEach(function(c){
+    var el = document.getElementById('sizecat-' + c);
+    if(el) el.style.display = c === cat ? '' : 'none';
+  });
+  document.querySelectorAll('.sct').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+/* FAQ */
+function toggleFaq(header) {
+  var item = header.closest('.faq-item');
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');});
+  if(!wasOpen) item.classList.add('open');
+}
+
+/* Handle hash on load */
+window.addEventListener('DOMContentLoaded', function(){
+  updateCartUI();
+  var hash = window.location.hash.replace('#','');
+  if(hash) {
+    var tab = document.querySelector('.stab[onclick*="' + hash + '"]');
+    if(tab) showTab(hash, tab);
+    // Size sub-tab
+    if(hash === 'sizeguide-shirts') showSizeCat('shirts', document.querySelector('.sct'));
+    if(hash === 'sizeguide-pants') showSizeCat('pants', document.querySelectorAll('.sct')[2]);
+    if(hash === 'sizeguide-tshirts') showSizeCat('tshirts', document.querySelectorAll('.sct')[1]);
+  }
+});
+
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(); });
+</script>
+</body>
+</html>
